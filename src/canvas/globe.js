@@ -33,7 +33,7 @@ function load(u,n,cb){fetch(u).then(function(r){return r.json()}).then(function(
 (function(){var o=[];WD.split('\n').forEach(function(l){var i=l.indexOf(':'),id=l.slice(0,i),rs=l.slice(i+1).split('|').map(function(r){var x=0,y=0;return r.split(' ').map(function(t){var a=t.split('.');x+=parseInt(a[0],36);y+=parseInt(a[1],36);return [x/3,y/3]})});o.push({id:id=='x'?-1:+id,rings:rs})});low=o})();
 function gc(a,b,n){var o=[],p1=a[1]*R,l1=a[2]*R,p2=b[1]*R,l2=b[2]*R,d=Math.acos(Math.min(1,Math.sin(p1)*Math.sin(p2)+Math.cos(p1)*Math.cos(p2)*Math.cos(l2-l1)));
 for(var i=0;i<=n;i++){var f=i/n,A_=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d),X=A_*Math.cos(p1)*Math.cos(l1)+B*Math.cos(p2)*Math.cos(l2),Y=A_*Math.cos(p1)*Math.sin(l1)+B*Math.cos(p2)*Math.sin(l2),Z=A_*Math.sin(p1)+B*Math.sin(p2);o.push([Math.atan2(Y,X)/R,Math.atan2(Z,Math.sqrt(X*X+Y*Y))/R])}return o}
-function label(s,px,py){x.font='600 12px "Roboto Mono",monospace';x.textAlign='left';x.lineWidth=4;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(s,px,py);x.fillStyle='#111';x.fillText(s,px,py)}
+function label(s,px,py){x.font='600 12px "YA Hand","Roboto Mono",monospace';x.textAlign='left';x.lineWidth=4;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(s,px,py);x.fillStyle='#111';x.fillText(s,px,py)}
 function draw(t){x.clearRect(0,0,S,S);var r=S*.45*k,cx=S/2;
 x.fillStyle='#fff';x.beginPath();x.arc(cx,cx,r,0,7);x.fill();
 x.save();x.beginPath();x.arc(cx,cx,r,0,7);x.clip();
@@ -49,7 +49,7 @@ A.forEach(function(e,n){var pts=gc(P[e[0]],P[e[1]],40),main=n<2;x.strokeStyle='#
 P.forEach(function(q,i){var p=pr(q[2],q[1]);q.px=p;if(p[2]<=0)return;if(q[4]=='t'&&k<3.2)return;if(i==7&&k>=3.2)return;
 var kk=reduce?0:(t/900+i*.3)%1,sz=q[4]=='h'?5.5:4;if(q[4]=='h'){x.strokeStyle='rgba(36,71,198,'+(.6*(1-kk))+')';x.lineWidth=1.5;x.beginPath();x.arc(p[0],p[1],sz+kk*14,0,7);x.stroke()}
 x.fillStyle=i==sel?'#111':'#2447C6';x.beginPath();x.arc(p[0],p[1],i==sel?7:sz,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
-if(k>=1.8||i==sel||i<2){var nm=q[0].split(',')[0];x.font='600 12px "Roboto Mono",monospace';label(nm,i==3?p[0]-11-x.measureText(nm).width:p[0]+11,p[1]+(i==2?-6:4))}})}
+if(k>=1.8||i==sel||i<2){var nm=q[0].split(',')[0];x.font='600 12px "YA Hand","Roboto Mono",monospace';label(nm,i==3?p[0]-11-x.measureText(nm).width:p[0]+11,p[1]+(i==2?-6:4))}})}
 // The frame must not crop India: if any part of it is in view, turn the globe until all of it fits.
 // Zooming before the reader has moved the globe goes to India.
 var EDGE=[[82.5,22],[74.7,37.1],[80.3,35.5],[97.4,28],[68.1,23.7],[77.5,8],[93.9,6.7]];

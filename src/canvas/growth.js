@@ -49,7 +49,7 @@ export function mountGrowth(canvas) {
     x.globalAlpha = alpha; x.strokeStyle = x.fillStyle = INK; x.lineWidth = 1.4;
     x.beginPath(); x.moveTo(sx, sy);
     x.bezierCurveTo(sx + dx * 0.3 - dy * 0.25, sy + dy * 0.3 + dx * 0.25, sx + dx * 0.55 + dy * 0.25, sy + dy * 0.55 - dx * 0.25, px, py); x.stroke();
-    x.textAlign = 'center'; x.font = `400 ${labelSize() + 4}px "Roboto Mono", monospace`; x.fillText(n, nx, ny + 6);
+    x.textAlign = 'center'; x.font = `400 ${labelSize() + 4}px "YA Hand", "Roboto Mono", monospace`; x.fillText(n, nx, ny + 6);
     x.globalAlpha = 1;
   };
   const labelSize = () => Math.min(18, Math.max(14, 10 / scale));
@@ -117,7 +117,7 @@ export function mountGrowth(canvas) {
     x.lineWidth = 1.2; x.strokeStyle = x.fillStyle = INK; x.setLineDash([14, 4, 3, 4]);
     x.beginPath(); x.moveTo(24, 372); x.lineTo(W - 24, 372); x.stroke();
     x.setLineDash([]); x.lineWidth = 2; x.textAlign = 'center';
-    x.font = `700 ${labelSize()}px "Roboto Mono", monospace`;
+    x.font = `700 ${labelSize()}px "YA Hand", "Roboto Mono", monospace`;
     STAGES.forEach(([name, px], i) => {
       x.beginPath(); x.moveTo(px, 366); x.lineTo(px, 378); x.stroke();
       x.fillText(`${i + 1} ${name}`, px, 402);

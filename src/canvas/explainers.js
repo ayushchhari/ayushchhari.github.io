@@ -39,7 +39,7 @@ function box(px,py,w,h,lab,fill,rad){var T=6,cut=lab&&!(h<=26||rad===22);
  if(!lab){x.fillStyle=PAPER;x.fillRect(px,py,w,h);x.strokeStyle=INK;x.lineWidth=1.6;x.strokeRect(px,py,w,h);return}
  if(!cut)tube(px,py,w,h);else{x.fillStyle=PAPER;x.fillRect(px-T,py-T,w+2*T,h+2*T);hatch(px-T,py-T,w+2*T,T,6,1,true);hatch(px-T,py+h,w+2*T,T,6,1,true);hatch(px-T,py,T,h,6,1,true);hatch(px+w,py,T,h,6,1,true);x.strokeStyle=INK;x.lineWidth=2;x.strokeRect(px-T,py-T,w+2*T,h+2*T);x.lineWidth=1.4;x.strokeRect(px,py,w,h)}
  tx(lab,px+w/2,py+h+(cut?20:16),INK,11)}
-function tx(s,px,py,c,sz,al,wt){x.fillStyle=c==='#fff'?PAPER:INK;x.font=(wt||500)+' '+(sz||12)*.92+'px "Roboto Mono",monospace';x.textAlign=al||'center';x.fillText(s,px,py)}
+function tx(s,px,py,c,sz,al,wt){x.fillStyle=c==='#fff'?PAPER:INK;x.font=(wt||500)+' '+(sz||12)*.92+'px "YA Hand","Roboto Mono",monospace';x.textAlign=al||'center';x.fillText(s,px,py)}
 function line(a,b,c,d,col,w,dash){x.strokeStyle=/^rgba/.test(col)?col.replace(/rgba\(\d+,\d+,\d+/,'rgba(0,0,0'):INK;x.lineWidth=w||1.5;x.setLineDash(dash||[]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])}
 function arrow(a,b,c,d){line(a,b,c,d,INK,1.8);var an=Math.atan2(d-b,c-a);x.fillStyle=INK;x.beginPath();x.moveTo(c,d);x.lineTo(c-12*Math.cos(an-.32),d-12*Math.sin(an-.32));x.lineTo(c-12*Math.cos(an+.32),d-12*Math.sin(an+.32));x.fill()}
 // fade everything except the part this step is about

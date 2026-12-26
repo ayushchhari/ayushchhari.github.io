@@ -1,6 +1,6 @@
 # Ayush Chhari: website in React
 
-Research-paper design (newspaper grid, Roboto Mono, white, soft black, emerald `#047857`, royal blue `#2447C6`).
+Research-paper design (newspaper grid, YA Hand (Ayush's handwriting; Roboto Mono for missing symbols), white, soft black, emerald `#047857`, royal blue `#2447C6`).
 **Private draft: `noindex` is on. Do not publish without Ayush's explicit approval.**
 
     npm install
