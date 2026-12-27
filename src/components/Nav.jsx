@@ -4,6 +4,11 @@ import { NAV } from '../data.jsx';
 export default function Nav() {
   const [active, setActive] = useState('about');
   const bar = useRef(null), list = useRef(null);
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* storage blocked */ }
+  }, [dark]);
 
   // Reading progress, and the section whose top last passed the upper third of the window.
   useEffect(() => {
@@ -34,6 +39,7 @@ export default function Nav() {
       <div className="nav-in" ref={list}>
         <a className="mark" href="#home">Ayush Chhari</a>
         {NAV.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</a>)}
+        <button type="button" className="theme" aria-pressed={dark} onClick={() => setDark(!dark)}>{dark ? 'Light mode' : 'Dark mode'}</button>
       </div>
       <div className="progress" ref={bar} />
     </nav>

@@ -2,7 +2,7 @@
 
 export const NAV = [
   ['about', 'About'], ['why', 'Why'], ['path', 'Path'], ['outreach', 'Outreach'], ['research', 'Research'],
-  ['beyond', 'Beyond'], ['people', 'People'], ['connect', 'Connect'], ['privacy', 'Privacy'],
+  ['events', 'Events'], ['trails', 'Treks'], ['notes', 'Notes'], ['beyond', 'Beyond'], ['people', 'People'], ['connect', 'Connect'], ['privacy', 'Privacy'],
 ];
 
 export const TILES = [
@@ -60,7 +60,11 @@ export const OUTREACH = [
   ['Campus', 'QS Sustainability data inventory',
     "Member of the CAS team that collected data for IIT Delhi's QS Sustainability reporting, visiting laboratories on the Hauz Khas and Sonipat campuses."],
   ['Community', 'CAScade 25 and the Hiking Club',
-    "Organised the 2025 welcome programme for incoming PhD and Master's students at CAS. Student President of the IIT Delhi Hiking Club in 2025-26."],
+    "Organised the 2025 welcome programme for incoming PhD and Master's students at CAS. Student President of the IIT Delhi Hiking Club in 2025-26; led the Brahmatal trek in December 2025."],
+  ['Leadership', 'NCC Under Officer',
+    'NCC cadet from 2019 to 2022 and Under Officer from 2021: trained and led fellow cadets.'],
+  ['Service', 'NSS volunteer',
+    'Organised blood donation, plantation and cleanliness drives in Indore, 2017 to 2023.'],
 ];
 
 export const PUBS = [
@@ -97,7 +101,8 @@ export const COLLABORATORS = [
 
 export const PRIVACY = [
   ['All rights reserved', 'Images and content here are © Ayush Chhari. No reuse without written permission.'],
-  ['Faces and places', 'Only my own face appears publicly. Locations are kept general and image metadata is removed.'],
+  ['Faces and places', 'Photographs show me; my brother appears in the conference set, including its cover photo. Locations are kept general and image metadata is removed.'],
+  ['Visits', 'Page visits may be counted with cookie-free analytics. No advertising or tracking cookies.'],
   ['Research', 'Only publicly available results are shown. Nothing unpublished or under review.'],
   ['Images', 'Gallery photographs carry a watermark; right-click and drag are disabled as a courtesy, not a guarantee. Campus photographs and logos belong to the University of Helsinki and IIT Delhi and are shown with credit; I will remove any on request.'],
 ];

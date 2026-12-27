@@ -1,9 +1,10 @@
 import { WD } from './world.js';
 import { INDIA } from './india.js';
+import { sketch } from './sketch.js';
 
 // Interactive globe: drag, inertia, pinch and wheel zoom, tap a pin. onSelect gets { title, text, photos } or null.
-export function mountGlobe(c,onSelect){var x=c.getContext('2d'),S,dpr=Math.min(devicePixelRatio||1,2),R=Math.PI/180;
-var V={356:1,246:1};// visited countries by ISO numeric id (India, Finland)
+export function mountGlobe(c,onSelect){var x=sketch(c.getContext('2d')),S,dpr=Math.min(devicePixelRatio||1,2),R=Math.PI/180;
+var V={356:1,246:1,276:1,233:1,792:1};// visited countries by ISO numeric id (India, Finland, Germany, Estonia, Turkey)
 // kind: h=home/work, s=state/region visited, t=trek (shown when zoomed in). photos:[{u:url,t:title}] only approved public ones
 var P=[["Delhi-NCR, India",28.6,77.2,"Home base. IIT Delhi MSR 2024-2026 and the measurement site.","h",[]],
 ["Helsinki, Finland",60.17,24.94,"Doctoral research at INAR, University of Helsinki (since September 2026).","h",[]],
@@ -13,7 +14,14 @@ var P=[["Delhi-NCR, India",28.6,77.2,"Home base. IIT Delhi MSR 2024-2026 and the
 ["Maharashtra, India",19.7,75.7,"Travelled here. Region level.","s",[]],
 ["Uttar Pradesh, India",26.8,80.9,"Travelled here. Region level.","s",[]],
 ["Uttarakhand Himalaya, India",30.1,79.4,"Trekking region. Zoom in to see treks.","s",[]],
-["Brahmatal trek",30.04,79.63,"Winter trek, Uttarakhand. Approximate position.","t",[]]];
+["Brahmatal trek",30.04,79.63,"Winter trek, Uttarakhand. Approximate position.","t",[]],
+["Frankfurt, Germany",50.11,8.68,"Visited in December 2026.","s",[]],
+["Tallinn, Estonia",59.44,24.75,"Visited in October 2025.","s",[]],
+["Istanbul, Turkey",41.26,28.75,"On the way between India and Europe.","s",[]],
+["Tampere, Finland",61.5,23.78,"ACCC-FASN 2026 conference.","s",[]],
+["Agra, India",27.17,78.04,"Visited in November 2025.","s",[]],
+["Jaipur, India",26.95,75.83,"National Conference on e-Governance, July 2026.","s",[]],
+["Chanderi, India",24.71,78.11,"Visited in December 2025.","s",[]]];
 var A=[[0,1],[1,2],[0,7],[0,3],[0,4],[0,5],[0,6]];
 var rot=[-54,30],home=true,k=1,vel=0,drag=false,sel=-1,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,ptr={},pd=0,moved=0;
 var low=null,hi=null,fetching=false,onscr=true;var raf=0,ac=new AbortController(),sig=ac.signal,armed=false;var io=new IntersectionObserver(function(e){onscr=e[0].isIntersecting});io.observe(c);

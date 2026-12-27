@@ -19,7 +19,7 @@ export default function Results() {
   const pending = PUBS.find(([kind]) => kind === 'In prep.');
 
   return (
-    <Sheet id="results" title="Results" kicker="Ayush Chhari" prev={['#path', 'Methods']} next={['#beyond', 'Field notes']}>
+    <Sheet id="results" title="Results" kicker="Ayush Chhari" prev={['#path', 'Methods']} next={['#events', 'Events']}>
       <Row cols="2.4fr 1fr" id="research">
         <div>
           {image(0)}

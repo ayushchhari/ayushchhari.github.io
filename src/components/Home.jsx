@@ -35,7 +35,7 @@ export default function Home() {
         </div>
         <aside>
           <Box tone="blue"><div className="num">2</div><p className="c">institutions: University of Helsinki and IIT Delhi</p></Box>
-          <Box><div className="num">2</div><p className="c">countries: India and Finland</p></Box>
+          <Box><div className="num">5</div><p className="c">countries visited: India, Finland, Germany, Estonia and Turkey</p></Box>
           <Box tone="blue"><div className="num">6+</div><p className="c">months of CI-APi-TOF operation</p></Box>
           <div className="dark"><h4><i className="live" />Now</h4><p>Doctoral researcher at INAR, University of Helsinki, since September 2026.</p></div>
         </aside>

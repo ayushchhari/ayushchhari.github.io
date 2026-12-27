@@ -48,7 +48,7 @@ export default function Methods() {
 
       <SectionTitle id="outreach">4. Teaching and outreach</SectionTitle>
       <p className="intro">Aerosol science only helps people if it is understood. This is how I try to share it.</p>
-      <Row cols="repeat(4, 1fr)">
+      <Row cols="repeat(3, 1fr)" className="cards">
         {OUTREACH.map(([kind, title, text], i) => <article key={title}><Label tone={i % 2 ? 'green' : 'blue'}>{kind}</Label><h4>{title}</h4><p>{text}</p></article>)}
       </Row>
     </Sheet>

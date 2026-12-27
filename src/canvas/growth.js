@@ -1,6 +1,8 @@
 // Figure 2, moving: vapour molecules meet, stick into clusters, grow into particles, and some particles seed a cloud droplet.
 // Inked like the patent drawings in figures.jsx: open, solid and barred circles are the three kinds of vapour.
 // Every position is a function of time only, so a still frame (reduced motion) is a complete picture.
+import { sketch } from './sketch.js';
+
 const W = 720, H = 430, LOOP = 26, STILL = 3.1;
 const INK = '#000', PAPER = '#fff';
 const STAGES = [['Vapours', 90], ['Clusters', 270], ['Particles', 412], ['Cloud droplet', 580]];
@@ -29,7 +31,7 @@ const growers = Array.from({ length: 8 }, (_, i) => ({
 const water = Array.from({ length: 46 }, () => ({ a: rand() * TAU, off: rand(), sp: 0.16 + rand() * 0.14 }));
 
 export function mountGrowth(canvas) {
-  const x = canvas.getContext('2d');
+  const x = sketch(canvas.getContext('2d'));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let raf = 0, last = 0, time = STILL, visible = false, scale = 1;
 

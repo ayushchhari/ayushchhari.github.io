@@ -1,13 +1,12 @@
 // Building blocks of the paper grid.
 
 // One "page" of the paper: masthead, side tabs to the neighbouring pages, content.
-export function Sheet({ id, title, kicker, prev, next, as: Title = 'h2', children }) {
+export function Sheet({ id, title, prev, next, as: Title = 'h2', children }) {
   return (
     <section className="sheet" id={id} aria-label={title}>
       <SideTab side="left" to={prev} />
       <SideTab side="right" to={next} />
       <header className="masthead">
-        <div className="mast-line"><span>Draft · private preview</span><b>{kicker}</b><span>Updated 22 December 2026</span></div>
         <Title className="mast-title">{title}</Title>
       </header>
       {children}

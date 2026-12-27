@@ -24,7 +24,7 @@ export function Globe() {
   return (
     <div className="canvas-wrap">
       <canvas ref={canvas} className="globe" role="img" aria-label="Interactive globe of places I have worked and hiked. Drag to rotate, tap a pin." aria-describedby="globe-places" />
-      <p className="sr" id="globe-places">Places shown on the globe: Delhi-NCR and Sonipat in India, Helsinki and the Hyytiälä forest station in Finland, regions of India I have travelled to, and the Brahmatal trek in the Uttarakhand Himalaya.</p>
+      <p className="sr" id="globe-places">Places shown on the globe: Delhi-NCR and Sonipat in India, Helsinki and the Hyytiälä forest station in Finland, regions of India I have travelled to, Frankfurt in Germany, Tallinn in Estonia, Istanbul in Turkey, and the Brahmatal trek in the Uttarakhand Himalaya.</p>
       <Zoom api={api} step={1.5} />
       <div className="place" aria-live="polite">
         <b>{place ? place.title : 'Drag the globe, or tap a pin'}</b>

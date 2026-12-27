@@ -1,9 +1,11 @@
 // Canvas animations for the instrument and significance explainers (800 x 440 units).
 // Each entry: { L: loop seconds, name, caps: step captions, seg: seconds per step, draw(t) -> step, cit: sources per step }.
 // components/Explainer.jsx runs them.
+import { sketch } from './sketch.js';
+
 export const W = 800, H = 440;
 let x; // current 2d context
-export function setContext(ctx) { x = ctx; }
+export function setContext(ctx) { x = sketch(ctx); }
 function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
 function lp(a,b,u){return a+(b-a)*u}function cl(u){return u<0?0:u>1?1:u}function sm(u){u=cl(u);return u*u*(3-2*u)}
 function wp(tt,P){if(tt<=P[0][0])return [P[0][1],P[0][2]];for(var i=1;i<P.length;i++){if(tt<=P[i][0]){var u=(tt-P[i-1][0])/(P[i][0]-P[i-1][0]);return [lp(P[i-1][1],P[i][1],u),lp(P[i-1][2],P[i][2],u)]}}var q=P[P.length-1];return [q[1],q[2]]}
